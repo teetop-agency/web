@@ -1,6 +1,6 @@
 # K/O Studio — GitHub Pages website + admin workspace
 
-A responsive, image-led agency website built with plain HTML, CSS and JavaScript. It includes an admin workspace for branding, homepage content, services, multiple team profiles, multiple client reviews, portfolio items, FAQs and enquiries.
+A responsive, image-led multi-page agency website built with plain HTML, CSS and JavaScript. It includes complete Home, Services, About & Team, Work, Reviews, FAQs and Contact pages, plus an admin workspace for branding, homepage content, services, multiple team profiles, client reviews, portfolio items, FAQs and enquiries.
 
 The working brand name **K/O STUDIO** is a placeholder and can be changed in Admin → Branding & settings.
 
@@ -8,7 +8,9 @@ The working brand name **K/O STUDIO** is a placeholder and can be changed in Adm
 
 - Image-background hero with overlay copy and clear calls to action.
 - Three different, complete marquee treatments.
-- Focused sections for services, approach, work, team, optional reviews, FAQs and project enquiries.
+- Dedicated, connected pages: `index.html`, `services.html`, `about.html`, `work.html`, `reviews.html`, `faqs.html` and `contact.html`.
+- Full inner-page layouts with image-led page heroes, page-specific content sections, cross-page navigation and responsive mobile menus.
+- Admin-managed services, team profiles, reviews, portfolio items and FAQs are rendered into the relevant pages.
 - Responsive desktop, tablet and mobile layouts.
 - Admin dashboard with branding, logo and colour settings.
 - Create, edit and delete controls for services, team members, client reviews, projects and FAQs.
@@ -112,3 +114,18 @@ js/admin.js                Admin dashboard functionality
 supabase/schema.sql        Database, RLS policies and media bucket
 assets/mark.svg            Starter brand mark
 ```
+
+
+## Multi-page site map
+
+- `/` — Home and studio overview
+- `/services.html` — Capabilities, engagement options and delivery process
+- `/about.html` — Studio story, principles, founder and team
+- `/work.html` — Portfolio with category filters and project cards
+- `/reviews.html` — Client reviews and collaboration standards
+- `/faqs.html` — Admin-managed questions and answers
+- `/contact.html` — Contact details and project enquiry form
+
+The six inner pages are root-level files rather than nested routes. This keeps navigation compatible with GitHub Pages project URLs such as `https://OWNER.github.io/REPOSITORY/services.html`. Their shared layout, navigation, brand settings and dynamic content are handled by `js/pages.js` and `css/pages.css`.
+
+The first redesign branch is no longer required because the visual refresh and multi-page work are being committed directly to `main`.
