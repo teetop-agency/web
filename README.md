@@ -6,7 +6,9 @@ The working brand name **K/O STUDIO** is a placeholder and can be changed in Adm
 
 ## What is included
 
-- Image-background hero with overlay copy and clear calls to action.
+- Image-background hero using original 3D glass-sculpture artwork, with layered parallax, overlay copy and clear calls to action.
+- Light porcelain, periwinkle, powder-blue and lavender palette with open editorial layouts and sculptural image treatments.
+- Pointer-responsive depth, 3D hover tilt, floating forms, scroll reveals and three distinct animated marquee styles; motion respects reduced-motion settings.
 - Three different, complete marquee treatments.
 - Dedicated, connected pages: `index.html`, `services.html`, `about.html`, `work.html`, `reviews.html`, `faqs.html` and `contact.html`.
 - Full inner-page layouts with image-led page heroes, page-specific content sections, cross-page navigation and responsive mobile menus.
@@ -112,7 +114,8 @@ js/supabase-client.js      Content, auth storage and enquiry helpers
 js/site.js                 Public website rendering and interactions
 js/admin.js                Admin dashboard functionality
 supabase/schema.sql        Database, RLS policies and media bucket
-assets/mark.svg            Starter brand mark
+assets/mark.svg            Soft periwinkle brand mark
+assets/ko-3d-sculpture.webp Original 3D hero and page artwork
 ```
 
 
