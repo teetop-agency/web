@@ -99,7 +99,7 @@ function renderFounder(content) {
     const portrait = safeUrl(person.imageUrl);
     visual.style.backgroundImage = portrait
       ? 'linear-gradient(0deg,rgba(25,31,67,.12),rgba(25,31,67,.02)),url("' + portrait.replace(/["\\]/g, "") + '")'
-      : 'linear-gradient(0deg,rgba(222,222,255,.14),rgba(222,222,255,.14)),url("../assets/ko-3d-sculpture.webp")';
+      : 'linear-gradient(0deg,rgba(222,222,255,.14),rgba(222,222,255,.14)),url("./assets/ko-3d-sculpture.webp")';
     visual.style.backgroundSize = "cover";
     visual.style.backgroundPosition = "center";
     $("#pageFounderInitials").hidden = Boolean(portrait);
