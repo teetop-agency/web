@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#090b12">
+  <title>Admin Studio — K/O</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+  <section class="login-screen" id="loginScreen" hidden>
+    <div class="login-card">
+      <a class="admin-brand" href="../"><span>K<span>/</span>O</span><b>STUDIO ADMIN</b></a>
+      <p class="eyebrow">PRIVATE WORKSPACE</p><h1>Welcome<br><em>back.</em></h1>
+      <p class="login-copy">Sign in with your authorised administrator account to manage the website.</p>
+      <form id="loginForm"><label>Email address<input type="email" name="email" required autocomplete="username" placeholder="you@company.com"></label><label>Password<input type="password" name="password" required autocomplete="current-password" placeholder="Your password"></label><button class="admin-button primary full" type="submit">Sign in <span>↗</span></button><p class="admin-feedback" id="loginFeedback" aria-live="polite"></p></form>
+      <a class="back-site" href="../">← Back to website</a>
+    </div>
+    <div class="login-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><span>MAKE<br>IT<br><em>MATTER.</em></span><small>STRATEGY / DESIGN / TECHNOLOGY</small></div>
+  </section>
+
+  <div class="admin-shell" id="adminApp" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="admin-brand" href="../"><span>K<span>/</span>O</span><b>STUDIO ADMIN</b></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="admin-nav" aria-label="Admin navigation">
+        <button class="nav-item active" data-tab="overview"><span>⌂</span> Overview</button>
+        <div class="nav-divider">WEBSITE</div>
+        <button class="nav-item" data-tab="branding"><span>◈</span> Branding & settings</button>
+        <button class="nav-item" data-tab="homepage"><span>▤</span> Homepage & hero</button>
+        <button class="nav-item" data-tab="services"><span>✳</span> Services</button>
+        <button class="nav-item" data-tab="projects"><span>▧</span> Portfolio / work</button>
+        <div class="nav-divider">PEOPLE & TRUST</div>
+        <button class="nav-item" data-tab="team"><span>♧</span> Team management</button>
+        <button class="nav-item" data-tab="reviews"><span>☆</span> Reviews management</button>
+        <button class="nav-item" data-tab="faqs"><span>?</span> FAQs</button>
+        <div class="nav-divider">INBOX</div>
+        <button class="nav-item" data-tab="enquiries"><span>✉</span> Enquiries <b class="nav-count" id="enquiryCount">0</b></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="admin-user"><span class="user-avatar">KO</span><div><b id="adminIdentity">Site administrator</b><small id="adminMode">Local preview mode</small></div></div><button class="signout-button" id="signOutButton" hidden>Sign out ↗</button><a class="view-site" href="../" target="_blank" rel="noopener">View live website <span>↗</span></a></div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar"><button class="mobile-sidebar-toggle" id="mobileSidebarToggle" aria-label="Open admin menu">☰</button><div><span class="top-kicker">K/O STUDIO / CONTROL ROOM</span><h1 id="pageTitle">Overview</h1></div><div class="topbar-actions"><span class="save-state" id="saveState"><i></i><span>All changes saved</span></span><a href="../" target="_blank" rel="noopener" class="top-view">View website ↗</a></div></header>
+      <div class="mode-notice" id="modeNotice" hidden><b>Local preview mode</b><span>Changes are saved only in this browser. Connect Supabase to enable secure admin login, shared content, image uploads and a live enquiry inbox.</span><a href="../README.md" target="_blank">Setup guide ↗</a></div>
+      <section class="admin-content" id="adminContent" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <dialog class="edit-dialog" id="editDialog"><form id="itemForm" method="dialog"><div class="dialog-head"><div><span class="eyebrow" id="dialogEyebrow">CONTENT MANAGEMENT</span><h2 id="dialogTitle">Add item</h2></div><button class="dialog-close" type="button" id="dialogClose" aria-label="Close">×</button></div><div class="dialog-fields" id="dialogFields"></div><div class="dialog-actions"><button class="admin-button subtle" type="button" id="dialogCancel">Cancel</button><button class="admin-button primary" type="submit">Save item <span>↗</span></button></div></form></dialog>
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>
