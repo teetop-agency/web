@@ -203,7 +203,8 @@ function initMotion() {
     observer.observe(element);
   });
 }
-\nfunction initNavigation() {
+
+function initNavigation() {
   const toggle = $("#menuToggle");
   const nav = $("#mainNav");
   toggle.addEventListener("click", () => {
