@@ -1,5 +1,5 @@
-import { DEFAULT_CONTENT } from "./default-content.js";
-import { loadContent, submitEnquiry } from "./supabase-client.js";
+import { DEFAULT_CONTENT } from "./default-content.js?v=20261216a";
+import { loadContent, submitEnquiry } from "./supabase-client.js?v=20261216a";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -160,7 +160,7 @@ function applyContent(content) {
   $("#heroDescription").textContent = hero.description || "";
   const heroPhoto = $("#heroPhoto");
   const requestedHeroImage = String(hero.imageUrl || "");
-  const heroImage = requestedHeroImage.includes("photo-1486406146926") ? "./assets/ko-3d-sculpture.webp" : (requestedHeroImage || "./assets/ko-3d-sculpture.webp");
+  const heroImage = requestedHeroImage.includes("photo-1486406146926") ? "./assets/ko-3d-sculpture.webp?v=20261216a" : (requestedHeroImage || "./assets/ko-3d-sculpture.webp?v=20261216a");
   const img = safeUrl(heroImage);
   if (img) heroPhoto.style.backgroundImage = `url("${img.replace(/["\\]/g, "")}")`;
   $("#heroPhoto").setAttribute("aria-label", hero.imageAlt || "Featured background image");
