@@ -29,6 +29,12 @@ function setText(id, value) {
 }
 function common(content) {
   const brand = content.brand || DEFAULT_CONTENT.brand;
+  const root = document.documentElement;
+  const migrateColor = (value, legacy, fallback) => legacy.includes(String(value || "").toUpperCase()) ? fallback : (value || fallback);
+  root.style.setProperty("--primary", migrateColor(brand.primary, ["#C8FA56", "#8B7CFF"], DEFAULT_CONTENT.brand.primary));
+  root.style.setProperty("--accent", migrateColor(brand.accent, ["#D5F5E7", "#B7F4EE"], DEFAULT_CONTENT.brand.accent));
+  root.style.setProperty("--ink", migrateColor(brand.dark, ["#0B1012", "#090B12"], DEFAULT_CONTENT.brand.dark));
+  root.style.setProperty("--paper", migrateColor(brand.light, ["#F3F5EF", "#F4F3EF"], DEFAULT_CONTENT.brand.light));
   setText("brandName", brand.name);
   setText("footerBrandName", brand.name);
   setText("footerCopyright", brand.name);
@@ -89,11 +95,14 @@ function renderFounder(content) {
   const initials = (person.name || "K/O").split(/\s+/).map(part => part[0]).slice(0, 2).join("").toUpperCase();
   setText("pageFounderInitials", initials);
   const visual = $("#pageFounderVisual");
-  if (visual && safeUrl(person.imageUrl)) {
-    visual.style.backgroundImage = 'linear-gradient(0deg,rgba(5,8,15,.2),rgba(5,8,15,.04)),url("' + safeUrl(person.imageUrl).replace(/["\\]/g, "") + '")';
+  if (visual) {
+    const portrait = safeUrl(person.imageUrl);
+    visual.style.backgroundImage = portrait
+      ? 'linear-gradient(0deg,rgba(25,31,67,.12),rgba(25,31,67,.02)),url("' + portrait.replace(/["\\]/g, "") + '")'
+      : 'linear-gradient(0deg,rgba(222,222,255,.14),rgba(222,222,255,.14)),url("../assets/ko-3d-sculpture.webp")';
     visual.style.backgroundSize = "cover";
     visual.style.backgroundPosition = "center";
-    $("#pageFounderInitials").hidden = true;
+    $("#pageFounderInitials").hidden = Boolean(portrait);
   }
   const link = $("#pageFounderLink");
   if (link && safeUrl(person.profileUrl)) { link.href = safeUrl(person.profileUrl); link.target = "_blank"; link.rel = "noopener"; }
@@ -203,6 +212,51 @@ function initContact(content) {
     }
   });
 }
+
+function initSpatialMotion() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const hero = $(".inner-hero");
+  if (hero && window.matchMedia && window.matchMedia("(pointer:fine)").matches) {
+    hero.addEventListener("pointermove", event => {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      hero.style.setProperty("--hero-x", (x * -12).toFixed(1) + "px");
+      hero.style.setProperty("--hero-y", (y * -9).toFixed(1) + "px");
+    });
+    hero.addEventListener("pointerleave", () => {
+      hero.style.setProperty("--hero-x", "0px");
+      hero.style.setProperty("--hero-y", "0px");
+    });
+  }
+  $(".page-service-card, .page-person-card, .page-project-card").forEach(card => {
+    card.addEventListener("pointermove", event => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      card.style.setProperty("--tilt-x", (y * -2.8).toFixed(2) + "deg");
+      card.style.setProperty("--tilt-y", (x * 2.8).toFixed(2) + "deg");
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+    });
+  });
+  const revealTargets = $(".inner-hero-content, .section-kicker, .page-heading-split, .story-layout, .page-service-card, .engagement-card, .process-list article, .values-grid article, .page-person-card, .page-project-card, .page-review-card, .page-faq-item, .contact-page-layout");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }), { threshold: .12, rootMargin: "0px 0px -35px 0px" });
+    revealTargets.forEach((item, index) => {
+      item.classList.add("reveal-ready");
+      item.style.setProperty("--reveal-delay", (index % 4) * 55 + "ms");
+      observer.observe(item);
+    });
+  }
+}
+
 async function start() {
   common(DEFAULT_CONTENT);
   try {
@@ -215,6 +269,7 @@ async function start() {
     renderReviews(content);
     renderFaqs(content);
     initContact(content);
+    initSpatialMotion();
   } catch (error) {
     console.error(error);
     toast("Some live content could not be loaded. Please try again.");
