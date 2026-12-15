@@ -1,5 +1,5 @@
-import { DEFAULT_CONTENT } from "./default-content.js";
-import { loadContent, submitEnquiry } from "./supabase-client.js";
+import { DEFAULT_CONTENT } from "./default-content.js?v=20261216a";
+import { loadContent, submitEnquiry } from "./supabase-client.js?v=20261216a";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -99,7 +99,7 @@ function renderFounder(content) {
     const portrait = safeUrl(person.imageUrl);
     visual.style.backgroundImage = portrait
       ? 'linear-gradient(0deg,rgba(25,31,67,.12),rgba(25,31,67,.02)),url("' + portrait.replace(/["\\]/g, "") + '")'
-      : 'linear-gradient(0deg,rgba(222,222,255,.14),rgba(222,222,255,.14)),url("./assets/ko-3d-sculpture.webp")';
+      : 'linear-gradient(0deg,rgba(222,222,255,.14),rgba(222,222,255,.14)),url("./assets/ko-3d-sculpture.webp?v=20261216a")';
     visual.style.backgroundSize = "cover";
     visual.style.backgroundPosition = "center";
     $("#pageFounderInitials").hidden = Boolean(portrait);
