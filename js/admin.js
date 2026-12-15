@@ -25,7 +25,7 @@ function field(label, name, value = "", type = "text", opts = {}) {
   const hint = opts.hint ? `<small>${escapeHTML(opts.hint)}</small>` : "";
   if (type === "textarea") return `<div class="field ${full}"><label for="${escapeHTML(name)}">${escapeHTML(label)} ${hint}</label><textarea id="${escapeHTML(name)}" name="${escapeHTML(name)}" rows="${opts.rows || 3}" placeholder="${escapeHTML(opts.placeholder || "")}">${escapeHTML(value)}</textarea></div>`;
   if (type === "upload") return `<div class="field ${full}"><label for="${escapeHTML(name)}">${escapeHTML(label)} ${hint}</label><div class="upload-row"><input id="${escapeHTML(name)}" name="${escapeHTML(name)}" type="url" value="${escapeHTML(value)}" placeholder="https://…"><label class="upload-button">Upload image<input type="file" accept="image/*" data-upload-target="${escapeHTML(name)}"></label></div></div>`;
-  if (type === "color") return `<div class="field"><label for="${escapeHTML(name)}">${escapeHTML(label)}</label><input id="${escapeHTML(name)}" name="${escapeHTML(name)}" type="color" value="${escapeHTML(value || "#8b7cff")}"></div>`;
+  if (type === "color") return `<div class="field"><label for="${escapeHTML(name)}">${escapeHTML(label)}</label><input id="${escapeHTML(name)}" name="${escapeHTML(name)}" type="color" value="${escapeHTML(value || "#c8fa56")}"></div>`;
   return `<div class="field ${full}"><label for="${escapeHTML(name)}">${escapeHTML(label)} ${hint}</label><input id="${escapeHTML(name)}" name="${escapeHTML(name)}" type="${type}" value="${escapeHTML(value)}" placeholder="${escapeHTML(opts.placeholder || "")}" ${opts.required ? "required" : ""}></div>`;
 }
 function switchLine(title, description, key, checked) {
