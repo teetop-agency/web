@@ -239,7 +239,8 @@ async function start() {
   initNavigation();
   await initContactForm();
   const content = await loadContent();
-  applyContent(content);\n  initMotion();
+  applyContent(content);
+  initMotion();
 }
 
 start().catch(error => { console.error(error); showToast("The page loaded with limited content."); });
