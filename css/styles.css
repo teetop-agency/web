@@ -531,7 +531,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .header-cta{border:0;border-radius:99px;padding:14px 20px;color:#fff;background:linear-gradient(115deg,#7771dc,#9a93f1);box-shadow:0 10px 24px rgba(129,123,232,.21)}
 .header-cta span{color:#e7e5ff}.header-cta:hover{background:linear-gradient(115deg,#625dc7,#8e87ec);color:#fff}
 .hero{min-height:min(820px,calc(100svh - 117px));height:790px;max-height:930px;color:var(--ink);background:#f4f5fb;isolation:isolate}
-.hero-photo{background-image:url("../assets/ko-3d-sculpture.webp")!important;background-size:cover;background-position:center right;filter:saturate(.94) contrast(1.02);animation:koSculptureDrift 18s ease-in-out infinite alternate;transform:translate3d(var(--hero-x,0),var(--hero-y,0),0) scale(1.055)}
+.hero-photo{background-image:url("../assets/ko-3d-sculpture.webp");background-size:cover;background-position:center right;filter:saturate(.94) contrast(1.02);animation:koSculptureDrift 18s ease-in-out infinite alternate;transform:translate3d(var(--hero-x,0),var(--hero-y,0),0) scale(1.055)}
 .hero-shade{background:linear-gradient(90deg,rgba(248,248,252,.98) 0%,rgba(248,248,252,.93) 29%,rgba(248,248,252,.62) 48%,rgba(248,248,252,.08) 78%),linear-gradient(0deg,rgba(236,238,249,.44),transparent 42%)}
 .hero:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(circle at 10% 83%,rgba(201,227,247,.55),transparent 23%),radial-gradient(circle at 45% 8%,rgba(236,234,255,.6),transparent 27%);mix-blend-mode:screen}
 .hero:after{inset:15px;border:1px solid rgba(32,37,65,.12);border-radius:28px}
