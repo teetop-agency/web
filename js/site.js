@@ -178,7 +178,25 @@ function applyContent(content) {
   $("#year").textContent = new Date().getFullYear();
 }
 
-function initNavigation() {
+
+function initMotion() {
+  const targets = $(".section-kicker, .intro-grid, .section-heading-row, .service-card, .step, .project-card, .project-empty, .founder-feature, .team-card, .team-empty, .review-stage, .faq-item, .contact-form");
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: .12, rootMargin: "0px 0px -36px 0px" });
+  targets.forEach((element, index) => {
+    element.classList.add("reveal-ready");
+    element.style.setProperty("--reveal-delay", `${(index % 4) * 55}ms`);
+    observer.observe(element);
+  });
+}
+\nfunction initNavigation() {
   const toggle = $("#menuToggle");
   const nav = $("#mainNav");
   toggle.addEventListener("click", () => {
@@ -221,7 +239,7 @@ async function start() {
   initNavigation();
   await initContactForm();
   const content = await loadContent();
-  applyContent(content);
+  applyContent(content);\n  initMotion();
 }
 
 start().catch(error => { console.error(error); showToast("The page loaded with limited content."); });
