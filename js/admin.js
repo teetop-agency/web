@@ -244,6 +244,19 @@ async function verifyAdmin(user) {
 
 async function init() {
   content = await loadContent();
+  const legacyPalette = {
+    "#C8FA56":"#817BE8", "#8B7CFF":"#817BE8",
+    "#D5F5E7":"#C9E3F7", "#B7F4EE":"#C9E3F7",
+    "#0B1012":"#202541", "#090B12":"#202541",
+    "#F3F5EF":"#F8F8FC", "#F4F3EF":"#F8F8FC"
+  };
+  if (content.brand) {
+    for (const key of ["primary","accent","dark","light"]) {
+      const value = String(content.brand[key] || "").toUpperCase();
+      if (legacyPalette[value]) content.brand[key] = legacyPalette[value];
+    }
+  }
+  if (content.hero?.imageUrl?.includes("photo-1486406146926")) content.hero.imageUrl = "./assets/ko-3d-sculpture.webp";
   $("#adminApp").hidden = true;
   $("#loginScreen").hidden = true;
   await initAuth();
