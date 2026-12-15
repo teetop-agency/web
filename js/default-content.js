@@ -5,10 +5,10 @@ export const DEFAULT_CONTENT = {
     tagline: "One vision. Multiple solutions. Unlimited possibilities.",
     description: "A multidisciplinary digital team bringing strategy, creativity and technology together to move ambitious ideas forward.",
     logoUrl: "",
-    primary: "#C8FA56",
-    accent: "#D5F5E7",
-    dark: "#0B1012",
-    light: "#F3F5EF",
+    primary: "#817BE8",
+    accent: "#C9E3F7",
+    dark: "#202541",
+    light: "#F8F8FC",
     email: "hello@example.com",
     phone: "",
     whatsapp: "",
@@ -23,8 +23,8 @@ export const DEFAULT_CONTENT = {
     primaryTarget: "#services",
     secondaryLabel: "Start a conversation",
     secondaryTarget: "#contact",
-    imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=88",
-    imageAlt: "Sculptural modern architecture rising into a clear sky"
+    imageUrl: "./assets/ko-3d-sculpture.webp",
+    imageAlt: "An iridescent 3D glass sculpture with flowing ribbons and a polished pearl sphere"
   },
   marquees: [
     "Built for the next move", "Ideas into outcomes", "Technology with intention", "Creative minds, practical delivery", "Make progress visible"
