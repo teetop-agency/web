@@ -91,10 +91,15 @@ function renderFaqs(faqs) {
 function applyBrand(content) {
   const brand = content.brand || DEFAULT_CONTENT.brand;
   const root = document.documentElement;
-  root.style.setProperty("--primary", brand.primary || DEFAULT_CONTENT.brand.primary);
-  root.style.setProperty("--accent", brand.accent || DEFAULT_CONTENT.brand.accent);
-  root.style.setProperty("--ink", brand.dark || DEFAULT_CONTENT.brand.dark);
-  root.style.setProperty("--paper", brand.light || DEFAULT_CONTENT.brand.light);
+  const migrateColor = (value, legacy, fallback) => legacy.includes(String(value || "").toUpperCase()) ? fallback : (value || fallback);
+  const primary = migrateColor(brand.primary, ["#C8FA56", "#8B7CFF"], DEFAULT_CONTENT.brand.primary);
+  const accent = migrateColor(brand.accent, ["#D5F5E7", "#B7F4EE"], DEFAULT_CONTENT.brand.accent);
+  const dark = migrateColor(brand.dark, ["#0B1012", "#090B12"], DEFAULT_CONTENT.brand.dark);
+  const light = migrateColor(brand.light, ["#F3F5EF", "#F4F3EF"], DEFAULT_CONTENT.brand.light);
+  root.style.setProperty("--primary", primary);
+  root.style.setProperty("--accent", accent);
+  root.style.setProperty("--ink", dark);
+  root.style.setProperty("--paper", light);
   setText("brandName", brand.name);
   setText("footerBrandName", brand.name);
   setText("footerCopyright", brand.name);
@@ -154,7 +159,9 @@ function applyContent(content) {
   $("#heroTitle").innerHTML = formattedHeadline(hero.title);
   $("#heroDescription").textContent = hero.description || "";
   const heroPhoto = $("#heroPhoto");
-  const img = safeUrl(hero.imageUrl);
+  const requestedHeroImage = String(hero.imageUrl || "");
+  const heroImage = requestedHeroImage.includes("photo-1486406146926") ? "./assets/ko-3d-sculpture.webp" : (requestedHeroImage || "./assets/ko-3d-sculpture.webp");
+  const img = safeUrl(heroImage);
   if (img) heroPhoto.style.backgroundImage = `url("${img.replace(/["\\]/g, "")}")`;
   $("#heroPhoto").setAttribute("aria-label", hero.imageAlt || "Featured background image");
   $("#heroPrimary").innerHTML = `${escapeHTML(hero.primaryLabel || "Explore what we do")} <span>↗</span>`;
@@ -235,12 +242,45 @@ async function initContactForm() {
   });
 }
 
+
+function initSpatialInteractions() {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const hero = $(".hero");
+  if (hero && window.matchMedia?.("(pointer:fine)").matches) {
+    hero.addEventListener("pointermove", event => {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      hero.style.setProperty("--hero-x", (x * -13).toFixed(1) + "px");
+      hero.style.setProperty("--hero-y", (y * -10).toFixed(1) + "px");
+    });
+    hero.addEventListener("pointerleave", () => {
+      hero.style.setProperty("--hero-x", "0px");
+      hero.style.setProperty("--hero-y", "0px");
+    });
+  }
+  $(".service-card, .project-card, .team-card").forEach(card => {
+    card.addEventListener("pointermove", event => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      card.style.setProperty("--tilt-x", (y * -3.2).toFixed(2) + "deg");
+      card.style.setProperty("--tilt-y", (x * 3.2).toFixed(2) + "deg");
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+    });
+  });
+}
+
 async function start() {
   initNavigation();
   await initContactForm();
   const content = await loadContent();
   applyContent(content);
   initMotion();
+  initSpatialInteractions();
 }
 
 start().catch(error => { console.error(error); showToast("The page loaded with limited content."); });
