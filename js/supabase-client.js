@@ -1,5 +1,5 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY, SITE_CONTENT_ID, STORAGE_BUCKET } from "./config.js?v=20261230c";
-import { DEFAULT_CONTENT } from "./default-content.js?v=20261230c";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, SITE_CONTENT_ID, STORAGE_BUCKET } from "./config.js?v=20261230d";
+import { DEFAULT_CONTENT } from "./default-content.js?v=20261230d";
 
 const configured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 let client = null;
