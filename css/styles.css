@@ -650,3 +650,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:760px){.section-pad{padding-top:clamp(55px,12vw,78px);padding-bottom:clamp(55px,12vw,78px)}.hero{min-height:min(760px,88svh)}:root[data-hero-height="full"] .hero{min-height:92svh}.service-grid,.project-grid,.team-grid{gap:18px}}
 
 .service-card-image{height:118px;margin:20px 0 0;overflow:hidden;border-radius:16px;background:var(--paper-2)}.service-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.78,.18,1)}.service-card:hover .service-card-image img{transform:scale(1.045)}
+
+:root[data-marquee-motion="false"] .marquee-track,:root[data-marquee-motion="false"] .ribbon-track,:root[data-marquee-motion="false"] .outline-track{animation:none!important}
