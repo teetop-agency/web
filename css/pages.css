@@ -346,3 +346,5 @@
 :root[data-corner="minimal"] .inner-hero:after{border-radius:8px}:root[data-corner="rounded"] .inner-hero:after{border-radius:36px}
 :root[data-motion="off"] .inner-hero-image{animation:none!important}
 @media(max-width:760px){.page-section{padding-top:clamp(54px,12vw,78px);padding-bottom:clamp(54px,12vw,78px)}}
+
+.page-service-image{height:150px;margin:18px 0 20px;overflow:hidden;border-radius:18px;background:#e9eaf4}.page-service-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.78,.18,1)}.page-service-card:hover .page-service-image img{transform:scale(1.04)}
