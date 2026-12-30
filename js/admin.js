@@ -1,8 +1,8 @@
-import { DEFAULT_CONTENT } from "./default-content.js?v=20261230c";
+import { DEFAULT_CONTENT } from "./default-content.js?v=20261230d";
 import {
   isBackendConfigured, getSupabase, loadContent, saveContent, uploadMedia,
   listEnquiries, updateEnquiryStatus, deleteEnquiry
-} from "./supabase-client.js?v=20261230c";
+} from "./supabase-client.js?v=20261230d";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
