@@ -5,6 +5,7 @@ import {
 } from "./supabase-client.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
+const $ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 let content = structuredClone(DEFAULT_CONTENT);
 let currentTab = "overview";
@@ -24,7 +25,7 @@ function field(label, name, value = "", type = "text", opts = {}) {
   const full = opts.full ? "full" : "";
   const hint = opts.hint ? `<small>${escapeHTML(opts.hint)}</small>` : "";
   if (type === "textarea") return `<div class="field ${full}"><label for="${escapeHTML(name)}">${escapeHTML(label)} ${hint}</label><textarea id="${escapeHTML(name)}" name="${escapeHTML(name)}" rows="${opts.rows || 3}" placeholder="${escapeHTML(opts.placeholder || "")}">${escapeHTML(value)}</textarea></div>`;
-  if (type === "upload") return `<div class="field ${full}"><label for="${escapeHTML(name)}">${escapeHTML(label)} ${hint}</label><div class="upload-row"><input id="${escapeHTML(name)}" name="${escapeHTML(name)}" type="url" value="${escapeHTML(value)}" placeholder="https://…"><label class="upload-button">Upload image<input type="file" accept="image/*" data-upload-target="${escapeHTML(name)}"></label></div></div>`;
+  if (type === "upload") return `<div class="field ${full} image-field"><label for="${escapeHTML(name)}">${escapeHTML(label)} ${hint}</label><div class="upload-row"><input id="${escapeHTML(name)}" name="${escapeHTML(name)}" type="url" value="${escapeHTML(value)}" placeholder="Paste image URL or upload"><label class="upload-button">Upload image<input type="file" accept="image/*" data-upload-target="${escapeHTML(name)}"></label></div><div class="image-preview ${value ? "has-image" : ""}" data-preview-for="${escapeHTML(name)}">${value ? `<img src="${escapeHTML(value)}" alt="Selected image preview">` : "<span>Image preview will appear here</span>"}</div></div>`;
   if (type === "color") return `<div class="field"><label for="${escapeHTML(name)}">${escapeHTML(label)}</label><input id="${escapeHTML(name)}" name="${escapeHTML(name)}" type="color" value="${escapeHTML(value || "#c8fa56")}"></div>`;
   return `<div class="field ${full}"><label for="${escapeHTML(name)}">${escapeHTML(label)} ${hint}</label><input id="${escapeHTML(name)}" name="${escapeHTML(name)}" type="${type}" value="${escapeHTML(value)}" placeholder="${escapeHTML(opts.placeholder || "")}" ${opts.required ? "required" : ""}></div>`;
 }
@@ -86,18 +87,60 @@ function renderHomepage() {
     <div class="form-actions"><button class="admin-button primary" type="submit">Save homepage <span>↗</span></button></div></form>`;
 }
 
+function renderDesign() {
+  const d = { ...content.brand, ...(content.design || {}) };
+  const preset = d.preset || "lavender";
+  const presets = [
+    ["lavender","Soft lavender","#817BE8","#C9E3F7","#202541","#F8F8FC"],
+    ["ocean","Ocean clarity","#287C9B","#BDE9E8","#17334A","#F4FAFC"],
+    ["terracotta","Warm editorial","#B96E52","#F0D6C6","#382A2A","#FBF7F2"],
+    ["forest","Quiet botanical","#557D68","#D7E7D8","#23372F","#F5F8F3"],
+    ["midnight","Midnight electric","#8B83F6","#A8D8F0","#171B32","#F6F6FC"],
+    ["mono","Monochrome","#4D5A70","#DCE2EA","#202938","#F7F8FA"]
+  ];
+  return `${pageIntro("VISUAL IDENTITY", "Control the look and feel.", "Choose a complete colour direction, then fine-tune the visual system. Text contrast and readable type stay independent from accent colours.")}
+  <form id="designForm">
+   <section class="panel"><div class="panel-head"><div><h3>Complete colour themes</h3><p>Choose a coordinated palette. This updates the whole public website, not just one page.</p></div></div>
+    <div class="theme-grid">${presets.map(([id,name,primary,accent,dark,light])=>`<label class="theme-option ${preset===id?"selected":""}"><input type="radio" name="preset" value="${id}" ${preset===id?"checked":""}><span class="theme-swatch"><i style="background:${primary}"></i><i style="background:${accent}"></i><i style="background:${dark}"></i><i style="background:${light}"></i></span><b>${name}</b><small>${id===preset?"Current theme":"Apply this palette"}</small></label>`).join("")}</div>
+   </section>
+   <section class="panel"><div class="panel-head"><div><h3>Fine-tune colours</h3><p>Adjust individual colour roles. The site keeps its text colours and contrast rules separate.</p></div></div><div class="form-grid">
+    ${field("Primary / action colour","primary",d.primary||"#817BE8","color")}${field("Accent / highlight colour","accent",d.accent||"#C9E3F7","color")}${field("Main text colour","dark",d.dark||"#202541","color")}${field("Page background","light",d.light||"#F8F8FC","color")}
+   </div><div class="theme-preview" id="themePreview"><span>Live palette preview</span><strong>Make your next move mean something.</strong><button type="button" tabindex="-1">Primary action</button><small>Readable text · balanced contrast · consistent surfaces</small></div></section>
+   <section class="panel"><div class="panel-head"><div><h3>Typography & shape</h3><p>Keep the design consistent across desktop and mobile.</p></div></div><div class="form-grid">
+    <div class="field"><label>Heading font</label><select name="displayFont"><option value="Space Grotesk" ${(d.displayFont||"Space Grotesk")==="Space Grotesk"?"selected":""}>Space Grotesk</option><option value="DM Sans" ${d.displayFont==="DM Sans"?"selected":""}>DM Sans</option><option value="Manrope" ${d.displayFont==="Manrope"?"selected":""}>Manrope</option></select></div>
+    <div class="field"><label>Body font</label><select name="bodyFont"><option value="DM Sans" ${(d.bodyFont||"DM Sans")==="DM Sans"?"selected":""}>DM Sans</option><option value="Manrope" ${d.bodyFont==="Manrope"?"selected":""}>Manrope</option><option value="Space Grotesk" ${d.bodyFont==="Space Grotesk"?"selected":""}>Space Grotesk</option></select></div>
+    <div class="field"><label>Corner treatment</label><select name="cornerStyle"><option value="soft" ${(d.cornerStyle||"soft")==="soft"?"selected":""}>Soft & refined</option><option value="minimal" ${d.cornerStyle==="minimal"?"selected":""}>Minimal / editorial</option><option value="rounded" ${d.cornerStyle==="rounded"?"selected":""}>Rounded</option></select></div>
+    <div class="field"><label>Content spacing</label><select name="density"><option value="comfortable" ${(d.density||"comfortable")==="comfortable"?"selected":""}>Comfortable</option><option value="compact" ${d.density==="compact"?"selected":""}>Compact</option><option value="airy" ${d.density==="airy"?"selected":""}>Airy</option></select></div>
+    <div class="field"><label>Motion intensity</label><select name="motion"><option value="subtle" ${d.motion==="subtle"?"selected":""}>Subtle</option><option value="balanced" ${(d.motion||"balanced")==="balanced"?"selected":""}>Balanced</option><option value="expressive" ${d.motion==="expressive"?"selected":""}>Expressive</option><option value="off" ${d.motion==="off"?"selected":""}>Reduced motion</option></select></div>
+    <div class="field"><label>Hero section height</label><select name="heroHeight"><option value="compact" ${d.heroHeight==="compact"?"selected":""}>Compact</option><option value="large" ${(d.heroHeight||"large")==="large"?"selected":""}>Large / immersive</option><option value="full" ${d.heroHeight==="full"?"selected":""}>Full screen</option></select></div>
+   </div></section>
+   <div class="form-actions"><button class="admin-button primary" type="submit">Save design system ↗</button></div>
+  </form>`;
+}
+function renderSections() {
+ const labels = [
+  ["announcement","Announcement strip","Small update bar above the navigation."],["hero","Homepage hero","Main image-led introduction."],["marquee","Moving message strips","Animated brand messages."],["services","Services","Service grid and offer overview."],["process","How we work","Process / approach section."],["work","Selected work","Project gallery."],["founder","Founder introduction","Founder image and short profile."],["team","Team profiles","People and collaborators."],["reviews","Client reviews","Approved client feedback."],["faqs","FAQs","Frequently asked questions."],["contact","Contact section","Enquiry form and contact details."]
+ ];
+ const settings = content.sectionSettings || {};
+ return `${pageIntro("PAGE STRUCTURE","Choose what visitors see.","Turn sections on or off without deleting their content. You can switch them back on at any time.")}
+ <form id="sectionsForm"><section class="panel"><div class="panel-head"><div><h3>Homepage sections</h3><p>Control the page flow and keep the mobile experience focused.</p></div></div>
+ <div class="section-settings-list">${labels.map(([key,title,desc])=>switchLine(title,desc,key,settings[key]!==false)).join("")}</div></section>
+ <div class="form-actions"><button class="admin-button primary" type="submit">Save section settings ↗</button></div></form>`;
+}
 function renderEnquiries() {
   const rows = enquiries;
   return `${pageIntro("CLIENT INBOX", "Every good project starts with a conversation.", "Review incoming project enquiries and keep track of the next step.")}${rows.length ? `<section class="panel"><div class="panel-head"><div><h3>Enquiries (${rows.length})</h3><p>New messages appear here when the live backend is connected.</p></div><button class="admin-button subtle small" data-action="refresh-enquiries">Refresh ↻</button></div><div class="table-wrap"><table><thead><tr><th>CONTACT</th><th>SERVICE / MESSAGE</th><th>RECEIVED</th><th>STATUS</th><th></th></tr></thead><tbody>${rows.map(row => `<tr><td><b>${escapeHTML(row.name)}</b><br><a href="mailto:${escapeHTML(row.email)}">${escapeHTML(row.email)}</a>${row.phone ? `<br>${escapeHTML(row.phone)}` : ""}</td><td>${escapeHTML(row.service || "General enquiry")}<div class="message-cell">${escapeHTML(row.message || "")}</div></td><td>${new Date(row.created_at).toLocaleString()}</td><td><select class="status-select" data-enquiry-status="${escapeHTML(row.id)}"><option ${row.status === "New" ? "selected" : ""}>New</option><option ${row.status === "In progress" ? "selected" : ""}>In progress</option><option ${row.status === "Closed" ? "selected" : ""}>Closed</option></select></td><td><button class="icon-action delete" data-action="delete-enquiry" data-id="${escapeHTML(row.id)}">Delete</button></td></tr>`).join("")}</tbody></table></div></section>` : `<section class="panel"><div class="empty-note"><strong>No enquiries yet.</strong>When a visitor sends the website form, their message will appear here. In local preview mode, messages are only stored in this browser.</div></section>`}`;
 }
 
 function renderTab() {
-  const titles = { overview:"Overview", branding:"Branding & settings", homepage:"Homepage & hero", services:"Services", projects:"Portfolio / work", team:"Team management", reviews:"Reviews management", faqs:"FAQs", enquiries:"Enquiries" };
+  const titles = { overview:"Overview", branding:"Branding & settings", homepage:"Homepage & hero", design:"Design system", sections:"Sections & layout", services:"Services", projects:"Portfolio / work", team:"Team management", reviews:"Reviews management", faqs:"FAQs", enquiries:"Enquiries" };
   $("#pageTitle").textContent = titles[currentTab] || "Overview";
   $$(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.tab === currentTab));
   if (currentTab === "overview") $("#adminContent").innerHTML = renderOverview();
   if (currentTab === "branding") $("#adminContent").innerHTML = renderBranding();
   if (currentTab === "homepage") $("#adminContent").innerHTML = renderHomepage();
+  if (currentTab === "design") $("#adminContent").innerHTML = renderDesign();
+  if (currentTab === "sections") $("#adminContent").innerHTML = renderSections();
   if (currentTab === "services") $("#adminContent").innerHTML = listPanel("services", "Services", "Group your capabilities into clear offers. Keep the description short and client-focused.", content.services, "title", item => item.description, "");
   if (currentTab === "team") $("#adminContent").innerHTML = listPanel("team", "Your team", "Add as many real team members and approved collaborators as you need. Each profile is managed separately.", content.team, "name", item => item.role || item.specialty || "Team member", "imageUrl");
   if (currentTab === "reviews") $("#adminContent").innerHTML = listPanel("reviews", "Client reviews", "Manage genuine client feedback. Add reviews only with permission to publish them.", content.reviews, "name", item => `${item.company || "Client"} · ${String(item.quote || "").slice(0, 70)}`, "");
@@ -151,11 +194,15 @@ async function handleSaveForm(event) {
     const values = readForm(form);
     content.brand = { ...content.brand, name:values.name, shortName:values.shortName, tagline:values.tagline, description:values.description, logoUrl:values.logoUrl, primary:values.primary, accent:values.accent, dark:values.dark, light:values.light, email:values.email, phone:values.phone, whatsapp:values.whatsapp, location:values.location,
       socials:{ linkedin:values.linkedin, instagram:values.instagram, facebook:values.facebook, tiktok:values.tiktok, youtube:values.youtube, x:values.x } };
-    content.founder = { ...content.founder, name:values.founderName, role:values.founderRole, imageUrl:values.founderImageUrl, bio:values.founderBio, profileUrl:values.founderProfileUrl };
+    content.founder = { ...content.founder, name:values.founderName, role:values.founderRole, imageUrl:values.founderImageUrl, bio:values.founderBio, profileUrl:values.founderProfileUrl }; content.design={...(content.design||{}),primary:values.primary,accent:values.accent,dark:values.dark,light:values.light};
     content.settings = { ...content.settings, bookingUrl:values.bookingUrl, announcement:values.announcement, footerNote:values.footerNote, showReviews:Boolean(values.showReviews), showProjects:Boolean(values.showProjects), showTeam:Boolean(values.showTeam) };
     await persist("Brand settings saved");
     return;
   }
+  if (form.id === "designForm") {
+    event.preventDefault(); const values=readForm(form); const presets={lavender:["#817BE8","#C9E3F7","#202541","#F8F8FC"],ocean:["#287C9B","#BDE9E8","#17334A","#F4FAFC"],terracotta:["#B96E52","#F0D6C6","#382A2A","#FBF7F2"],forest:["#557D68","#D7E7D8","#23372F","#F5F8F3"],midnight:["#8B83F6","#A8D8F0","#171B32","#F6F6FC"],mono:["#4D5A70","#DCE2EA","#202938","#F7F8FA"]}; const chosen=presets[values.preset]||presets.lavender; content.design={...content.design,...values,primary:values.primary||chosen[0],accent:values.accent||chosen[1],dark:values.dark||chosen[2],light:values.light||chosen[3]}; content.brand={...content.brand,primary:content.design.primary,accent:content.design.accent,dark:content.design.dark,light:content.design.light}; await persist("Design system saved"); return;
+  }
+  if (form.id === "sectionsForm") { event.preventDefault(); content.sectionSettings={...content.sectionSettings,...readForm(form)}; await persist("Section settings saved"); return; }
   if (form.id === "homepageForm") {
     event.preventDefault();
     const values = readForm(form);
@@ -178,6 +225,8 @@ async function handleSaveForm(event) {
   }
 }
 
+async function updateImagePreview(name, url, root=document) { const preview=root.querySelector(`[data-preview-for="${CSS.escape(name)}"]`); if(!preview)return; preview.classList.toggle("has-image",Boolean(url)); preview.innerHTML=url?`<img src="${escapeHTML(url)}" alt="Selected image preview">`:"<span>Image preview will appear here</span>"; }
+
 async function handleUpload(event) {
   const input = event.target;
   if (!input.matches("input[type=file][data-upload-target]")) return;
@@ -189,7 +238,7 @@ async function handleUpload(event) {
   if (label) label.childNodes[0].textContent = "Uploading… ";
   try {
     const url = await uploadMedia(file);
-    if (targetInput) targetInput.value = url;
+    if (targetInput) { targetInput.value = url; updateImagePreview(target, url, form); }
     toast("Image uploaded. Save the form to publish it.");
   } catch (error) { toast(error.message || "Image upload failed"); }
   finally { if (label) label.childNodes[0].textContent = "Upload image"; input.value = ""; }
@@ -284,7 +333,9 @@ async function init() {
   });
   document.addEventListener("submit", handleSaveForm);
   document.addEventListener("change", async event => {
+    if(event.target.name==="preset" && event.target.form?.id==="designForm"){ const map={lavender:["#817BE8","#C9E3F7","#202541","#F8F8FC"],ocean:["#287C9B","#BDE9E8","#17334A","#F4FAFC"],terracotta:["#B96E52","#F0D6C6","#382A2A","#FBF7F2"],forest:["#557D68","#D7E7D8","#23372F","#F5F8F3"],midnight:["#8B83F6","#A8D8F0","#171B32","#F6F6FC"],mono:["#4D5A70","#DCE2EA","#202938","#F7F8FA"]}; const vals=map[event.target.value]; ["primary","accent","dark","light"].forEach((key,i)=>{const input=event.target.form.elements[key];if(input)input.value=vals[i];}); $(".theme-option").forEach(el=>el.classList.toggle("selected",el.querySelector("input")===event.target)); }
     if (event.target.matches("input[type=file][data-upload-target]")) { await handleUpload(event); return; }
+    if (event.target.matches(".image-field input[type=url]")) updateImagePreview(event.target.name,event.target.value,event.target.closest("form"));
     if (event.target.matches("[data-enquiry-status]")) {
       try { await updateEnquiryStatus(event.target.dataset.enquiryStatus, event.target.value); await loadInbox(); toast("Enquiry status updated"); }
       catch (error) { toast(error.message || "Could not update enquiry"); }
