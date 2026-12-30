@@ -63,7 +63,11 @@ export const DEFAULT_CONTENT = {
     cornerStyle: "soft",
     motion: "balanced",
     density: "comfortable",
-    heroHeight: "large"
+    heroHeight: "large",
+    parallax: true,
+    cardTilt: true,
+    scrollReveal: true,
+    marqueeMotion: true
   },
   sectionSettings: {
     announcement: true,
