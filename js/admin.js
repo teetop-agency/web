@@ -1,4 +1,4 @@
-import { DEFAULT_CONTENT } from "./default-content.js";
+import { DEFAULT_CONTENT } from "./default-content.js?v=20261230c";
 import {
   isBackendConfigured, getSupabase, loadContent, saveContent, uploadMedia,
   listEnquiries, updateEnquiryStatus, deleteEnquiry
