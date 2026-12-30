@@ -30,6 +30,19 @@ function setText(id, value) {
 function common(content) {
   const brand = content.brand || DEFAULT_CONTENT.brand;
   const root = document.documentElement;
+  const design = content.design || brand;
+  root.style.setProperty("--font-display", `"${design.displayFont || "Space Grotesk"}", sans-serif`);
+  root.style.setProperty("--font-body", `"${design.bodyFont || "DM Sans"}", sans-serif`);
+  root.style.setProperty("--site-radius", design.cornerStyle === "minimal" ? "8px" : design.cornerStyle === "rounded" ? "34px" : "20px");
+  root.style.setProperty("--site-section-space", design.density === "compact" ? "clamp(58px,7vw,92px)" : design.density === "airy" ? "clamp(105px,12vw,170px)" : "clamp(78px,9vw,128px)");
+  root.style.setProperty("--site-motion-duration", design.motion === "subtle" ? "1.15" : design.motion === "expressive" ? ".62" : design.motion === "off" ? "0" : ".85");
+  root.style.setProperty("--site-card-gap", design.density === "compact" ? "14px" : design.density === "airy" ? "30px" : "22px");
+  root.dataset.motion = design.motion || "balanced";
+  root.dataset.corner = design.cornerStyle || "soft";
+  root.dataset.heroHeight = design.heroHeight || "large";
+  const sectionSettings = content.sectionSettings || {};
+  if (sectionSettings.announcement === false) $(".announcement")?.setAttribute("hidden","");
+  if (sectionSettings.motion === false) root.dataset.motion = "off";
   const migrateColor = (value, legacy, fallback) => legacy.includes(String(value || "").toUpperCase()) ? fallback : (value || fallback);
   root.style.setProperty("--primary", migrateColor(brand.primary, ["#C8FA56", "#8B7CFF"], DEFAULT_CONTENT.brand.primary));
   root.style.setProperty("--accent", migrateColor(brand.accent, ["#D5F5E7", "#B7F4EE"], DEFAULT_CONTENT.brand.accent));
@@ -99,7 +112,7 @@ function renderFounder(content) {
     const portrait = safeUrl(person.imageUrl);
     visual.style.backgroundImage = portrait
       ? 'linear-gradient(0deg,rgba(25,31,67,.12),rgba(25,31,67,.02)),url("' + portrait.replace(/["\\]/g, "") + '")'
-      : 'linear-gradient(0deg,rgba(222,222,255,.14),rgba(222,222,255,.14)),url("./assets/ko-3d-sculpture.webp?v=20261216a")';
+      : 'linear-gradient(0deg,rgba(222,222,255,.14),rgba(222,222,255,.14)),url("./assets/ko-3d-sculpture.webp?v=20261230b")';
     visual.style.backgroundSize = "cover";
     visual.style.backgroundPosition = "center";
     $("#pageFounderInitials").hidden = Boolean(portrait);
