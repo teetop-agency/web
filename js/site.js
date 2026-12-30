@@ -164,6 +164,10 @@ function applyDesign(content) {
   root.dataset.motion = d.motion || "balanced";
   root.dataset.corner = d.cornerStyle || "soft";
   root.dataset.heroHeight = d.heroHeight || "large";
+  root.dataset.parallax = d.parallax === false ? "false" : "true";
+  root.dataset.cardTilt = d.cardTilt === false ? "false" : "true";
+  root.dataset.scrollReveal = d.scrollReveal === false ? "false" : "true";
+  root.dataset.marqueeMotion = d.marqueeMotion === false ? "false" : "true";
 }
 function applySectionSettings(content) {
   const s = content.sectionSettings || {};
@@ -213,6 +217,7 @@ function applyContent(content) {
 
 
 function initMotion() {
+  if (document.documentElement.dataset.scrollReveal === "false") return;
   const targets = $(".section-kicker, .intro-grid, .section-heading-row, .service-card, .step, .project-card, .project-empty, .founder-feature, .team-card, .team-empty, .review-stage, .faq-item, .contact-form");
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
   if (!("IntersectionObserver" in window)) return;
@@ -273,7 +278,7 @@ async function initContactForm() {
 function initSpatialInteractions() {
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
   const hero = $(".hero");
-  if (hero && window.matchMedia?.("(pointer:fine)").matches) {
+  if (document.documentElement.dataset.parallax !== "false" && hero && window.matchMedia?.("(pointer:fine)").matches) {
     hero.addEventListener("pointermove", event => {
       const rect = hero.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - .5;
@@ -286,6 +291,7 @@ function initSpatialInteractions() {
       hero.style.setProperty("--hero-y", "0px");
     });
   }
+  if (document.documentElement.dataset.cardTilt === "false") return;
   $(".service-card, .project-card, .team-card").forEach(card => {
     card.addEventListener("pointermove", event => {
       const rect = card.getBoundingClientRect();
