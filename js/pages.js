@@ -40,6 +40,10 @@ function common(content) {
   root.dataset.motion = design.motion || "balanced";
   root.dataset.corner = design.cornerStyle || "soft";
   root.dataset.heroHeight = design.heroHeight || "large";
+  root.dataset.parallax = design.parallax === false ? "false" : "true";
+  root.dataset.cardTilt = design.cardTilt === false ? "false" : "true";
+  root.dataset.scrollReveal = design.scrollReveal === false ? "false" : "true";
+  root.dataset.marqueeMotion = design.marqueeMotion === false ? "false" : "true";
   const sectionSettings = content.sectionSettings || {};
   if (sectionSettings.announcement === false) $(".announcement")?.setAttribute("hidden","");
   if (sectionSettings.motion === false) root.dataset.motion = "off";
@@ -229,7 +233,7 @@ function initContact(content) {
 function initSpatialMotion() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const hero = $(".inner-hero");
-  if (hero && window.matchMedia && window.matchMedia("(pointer:fine)").matches) {
+  if (document.documentElement.dataset.parallax !== "false" && hero && window.matchMedia && window.matchMedia("(pointer:fine)").matches) {
     hero.addEventListener("pointermove", event => {
       const rect = hero.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - .5;
@@ -242,6 +246,7 @@ function initSpatialMotion() {
       hero.style.setProperty("--hero-y", "0px");
     });
   }
+  if (document.documentElement.dataset.cardTilt === "false") return;
   $(".page-service-card, .page-person-card, .page-project-card").forEach(card => {
     card.addEventListener("pointermove", event => {
       const rect = card.getBoundingClientRect();
@@ -255,6 +260,7 @@ function initSpatialMotion() {
       card.style.setProperty("--tilt-y", "0deg");
     });
   });
+  if (document.documentElement.dataset.scrollReveal === "false") return;
   const revealTargets = $(".inner-hero-content, .section-kicker, .page-heading-split, .story-layout, .page-service-card, .engagement-card, .process-list article, .values-grid article, .page-person-card, .page-project-card, .page-review-card, .page-faq-item, .contact-page-layout");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
