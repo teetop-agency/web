@@ -151,8 +151,33 @@ function applyFounder(founder = {}) {
   }
 }
 
+function applyDesign(content) {
+  const d = content.design || content.brand || {};
+  const root = document.documentElement;
+  root.style.setProperty("--font-display", `\"${d.displayFont || "Space Grotesk"}\", sans-serif`);
+  root.style.setProperty("--font-body", `\"${d.bodyFont || "DM Sans"}\", sans-serif`);
+  root.style.setProperty("--site-radius", d.cornerStyle === "minimal" ? "8px" : d.cornerStyle === "rounded" ? "34px" : "20px");
+  root.style.setProperty("--site-section-space", d.density === "compact" ? "clamp(58px,7vw,92px)" : d.density === "airy" ? "clamp(105px,12vw,170px)" : "clamp(78px,9vw,128px)");
+  root.style.setProperty("--site-motion-duration", d.motion === "subtle" ? "1.15" : d.motion === "expressive" ? ".62" : d.motion === "off" ? "0" : ".85");
+  root.style.setProperty("--site-card-gap", d.density === "compact" ? "14px" : d.density === "airy" ? "30px" : "22px");
+  root.dataset.motion = d.motion || "balanced";
+  root.dataset.corner = d.cornerStyle || "soft";
+  root.dataset.heroHeight = d.heroHeight || "large";
+}
+function applySectionSettings(content) {
+  const s = content.sectionSettings || {};
+  const hide = (selector, key) => { const node=$(selector); if(node) node.hidden=s[key]===false; };
+  hide(".announcement","announcement"); hide(".hero","hero"); hide(".marquee-primary","marquee");
+  hide("#services","services"); hide("#approach","process"); hide("#work","work");
+  hide("#founderFeature","founder"); hide("#team","team"); hide("#reviews","reviews");
+  hide("#faq","faqs"); hide("#contact","contact");
+  $("#workNav")?.toggleAttribute("hidden",s.work===false);
+}
+
 function applyContent(content) {
   applyBrand(content);
+  applyDesign(content);
+  applySectionSettings(content);
   applyFounder(content.founder || DEFAULT_CONTENT.founder);
   const hero = content.hero || DEFAULT_CONTENT.hero;
   $("#heroEyebrow").textContent = hero.eyebrow || "";
@@ -160,7 +185,7 @@ function applyContent(content) {
   $("#heroDescription").textContent = hero.description || "";
   const heroPhoto = $("#heroPhoto");
   const requestedHeroImage = String(hero.imageUrl || "");
-  const heroImage = requestedHeroImage.includes("photo-1486406146926") ? "./assets/ko-3d-sculpture.webp?v=20261216a" : (requestedHeroImage || "./assets/ko-3d-sculpture.webp?v=20261216a");
+  const heroImage = requestedHeroImage.includes("photo-1486406146926") ? "./assets/ko-3d-sculpture.webp?v=20261230b" : (requestedHeroImage || "./assets/ko-3d-sculpture.webp?v=20261216a");
   const img = safeUrl(heroImage);
   if (img) heroPhoto.style.backgroundImage = `url("${img.replace(/["\\]/g, "")}")`;
   $("#heroPhoto").setAttribute("aria-label", hero.imageAlt || "Featured background image");
