@@ -23,7 +23,7 @@ export const DEFAULT_CONTENT = {
     primaryTarget: "#services",
     secondaryLabel: "Start a conversation",
     secondaryTarget: "#contact",
-    imageUrl: "./assets/ko-3d-sculpture.webp?v=20261230c",
+    imageUrl: "./assets/ko-3d-sculpture.webp?v=20261230d",
     imageAlt: "An iridescent 3D glass sculpture with flowing ribbons and a polished pearl sphere"
   },
   marquees: [
