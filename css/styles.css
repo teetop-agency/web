@@ -633,3 +633,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 @media(max-width:430px){.hero h1{font-size:50px}.hero-actions{align-items:flex-start;flex-direction:column}.service-grid{grid-template-columns:1fr}.service-card{min-height:200px}.team-grid{grid-template-columns:1fr 1fr}.form-row{grid-template-columns:1fr;gap:0}}
 @media(prefers-reduced-motion:reduce){.hero-photo,.marquee-track,.ribbon-track,.outline-track,.founder-visual{animation:none!important}.reveal-ready,.reveal-ready.is-visible{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+/* Admin-managed design tokens — responsive, semantic and contrast-aware */
+:root{--site-radius:20px;--site-section-space:clamp(78px,9vw,128px);--site-motion-duration:.85;--site-card-gap:22px}
+.section-pad{padding-top:var(--site-section-space);padding-bottom:var(--site-section-space)}
+.hero{min-height:clamp(620px,78vh,900px)}
+:root[data-hero-height="compact"] .hero{min-height:clamp(520px,62vh,720px)}
+:root[data-hero-height="full"] .hero{min-height:100svh}
+:root[data-corner="minimal"] .project-visual,:root[data-corner="minimal"] .team-photo,:root[data-corner="minimal"] .contact-form{border-radius:var(--site-radius)}
+:root[data-corner="rounded"] .project-visual,:root[data-corner="rounded"] .team-photo,:root[data-corner="rounded"] .contact-form{border-radius:34px}
+.service-grid,.project-grid,.team-grid{gap:var(--site-card-gap)}
+.reveal-ready{transition-duration:calc(650ms * var(--site-motion-duration))}
+:root[data-motion="off"] .hero-photo,:root[data-motion="off"] .marquee-track,:root[data-motion="off"] .ribbon-track,:root[data-motion="off"] .outline-track,:root[data-motion="off"] .founder-visual{animation:none!important}
+:root[data-motion="off"] .reveal-ready,:root[data-motion="off"] .reveal-ready.is-visible{opacity:1!important;transform:none!important;transition:none!important}
+@media(max-width:760px){.section-pad{padding-top:clamp(55px,12vw,78px);padding-bottom:clamp(55px,12vw,78px)}.hero{min-height:min(760px,88svh)}:root[data-hero-height="full"] .hero{min-height:92svh}.service-grid,.project-grid,.team-grid{gap:18px}}
