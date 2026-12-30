@@ -97,7 +97,7 @@ function renderServices(content) {
   const node = $("#pageServices");
   if (!node) return;
   node.innerHTML = (content.services || []).map((item, index) =>
-    '<article class="page-service-card"><div class="page-card-top"><span>' + esc(item.number || String(index + 1).padStart(2, "0")) + ' / CAPABILITY</span><b>' + esc(item.icon || "✳") + '</b></div><h3>' + esc(item.title) + '</h3><p>' + esc(item.description) + '</p><div class="page-tags">' + (item.tags || []).map(tag => '<span>' + esc(tag) + '</span>').join("") + '</div><a href="./contact.html">Explore this service <span>↗</span></a></article>'
+    '<article class="page-service-card"><div class="page-card-top"><span>' + esc(item.number || String(index + 1).padStart(2, "0")) + ' / CAPABILITY</span><b>' + esc(item.icon || "✳") + '</b></div>' + (safeUrl(item.imageUrl) ? '<div class="page-service-image">' + imageMarkup(item.imageUrl,item.title,"") + '</div>' : "") + '<h3>' + esc(item.title) + '</h3><p>' + esc(item.description) + '</p><div class="page-tags">' + (item.tags || []).map(tag => '<span>' + esc(tag) + '</span>').join("") + '</div><a href="./contact.html">Explore this service <span>↗</span></a></article>'
   ).join("");
 }
 function renderFounder(content) {
