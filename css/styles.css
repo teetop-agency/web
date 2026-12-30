@@ -648,3 +648,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 :root[data-motion="off"] .hero-photo,:root[data-motion="off"] .marquee-track,:root[data-motion="off"] .ribbon-track,:root[data-motion="off"] .outline-track,:root[data-motion="off"] .founder-visual{animation:none!important}
 :root[data-motion="off"] .reveal-ready,:root[data-motion="off"] .reveal-ready.is-visible{opacity:1!important;transform:none!important;transition:none!important}
 @media(max-width:760px){.section-pad{padding-top:clamp(55px,12vw,78px);padding-bottom:clamp(55px,12vw,78px)}.hero{min-height:min(760px,88svh)}:root[data-hero-height="full"] .hero{min-height:92svh}.service-grid,.project-grid,.team-grid{gap:18px}}
+
+.service-card-image{height:118px;margin:20px 0 0;overflow:hidden;border-radius:16px;background:var(--paper-2)}.service-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.78,.18,1)}.service-card:hover .service-card-image img{transform:scale(1.045)}
