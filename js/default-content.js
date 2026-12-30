@@ -52,6 +52,32 @@ export const DEFAULT_CONTENT = {
     { id: "faq2", question: "Can I work with you on just one service?", answer: "Absolutely. You can engage us for a focused piece of work or bring us in as a longer-term digital partner." },
     { id: "faq3", question: "Do you work with clients outside your location?", answer: "Yes. Our process is designed for remote collaboration across locations and time zones." }
   ],
+  design: {
+    preset: "lavender",
+    primary: "#817BE8",
+    accent: "#C9E3F7",
+    dark: "#202541",
+    light: "#F8F8FC",
+    displayFont: "Space Grotesk",
+    bodyFont: "DM Sans",
+    cornerStyle: "soft",
+    motion: "balanced",
+    density: "comfortable",
+    heroHeight: "large"
+  },
+  sectionSettings: {
+    announcement: true,
+    hero: true,
+    marquee: true,
+    services: true,
+    process: true,
+    work: true,
+    founder: true,
+    team: true,
+    reviews: true,
+    faqs: true,
+    contact: true
+  },
   settings: {
     bookingUrl: "",
     showReviews: true,
