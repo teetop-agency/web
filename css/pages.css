@@ -338,3 +338,11 @@
 }
 @media(max-width:430px){.values-grid,.page-service-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.inner-hero-image{animation:none!important}}
+
+
+/* Shared admin-managed layout tokens for inner pages */
+.page-section{padding-top:var(--site-section-space,clamp(78px,9vw,128px));padding-bottom:var(--site-section-space,clamp(78px,9vw,128px))}
+.page-service-grid,.page-team-grid,.page-project-grid,.page-review-grid{gap:var(--site-card-gap,22px)}
+:root[data-corner="minimal"] .inner-hero:after{border-radius:8px}:root[data-corner="rounded"] .inner-hero:after{border-radius:36px}
+:root[data-motion="off"] .inner-hero-image{animation:none!important}
+@media(max-width:760px){.page-section{padding-top:clamp(54px,12vw,78px);padding-bottom:clamp(54px,12vw,78px)}}
