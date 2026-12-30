@@ -29,6 +29,7 @@ function renderServices(services) {
   grid.innerHTML = (services || []).map((service, index) => `
     <article class="service-card">
       <div class="service-card-head"><span>${escapeHTML(service.number || String(index + 1).padStart(2, "0"))} / CAPABILITY</span><span class="service-icon">${escapeHTML(service.icon || "✳")}</span></div>
+      ${safeUrl(service.imageUrl) ? `<div class="service-card-image"><img src="${escapeHTML(safeUrl(service.imageUrl))}" alt="${escapeHTML(service.title)}" loading="lazy"></div>` : ""}
       <h3>${escapeHTML(service.title)}</h3><p>${escapeHTML(service.description)}</p>
       <div class="service-tags">${(service.tags || []).slice(0, 4).map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
     </article>`).join("");
