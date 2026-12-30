@@ -1,5 +1,5 @@
-import { DEFAULT_CONTENT } from "./default-content.js?v=20261230c";
-import { loadContent, submitEnquiry } from "./supabase-client.js?v=20261230c";
+import { DEFAULT_CONTENT } from "./default-content.js?v=20261230d";
+import { loadContent, submitEnquiry } from "./supabase-client.js?v=20261230d";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
